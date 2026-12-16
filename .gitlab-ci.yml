@@ -3,6 +3,9 @@ stages:
   - test
   - build
 
+default:
+  image: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+
 variables:
   GIT_CLEAN_FLAGS: -ffdx
 
@@ -14,6 +17,7 @@ ruff:
 
 tests:
   stage: test
+  image: ghcr.io/prefix-dev/pixi:latest
   timeout: 1h
   script:
     - pixi install
