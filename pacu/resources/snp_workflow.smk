@@ -827,7 +827,9 @@ rule create_report:
             Path(input.TSV_snp_pos), model)
         report.add_html_object(section_tree)
         section_tree.copy_files(Path(params.dir_out))
-        report.add_html_object(reportutils.create_snp_distances_section(Path(input.TSV_dist)))
+        section_distances = reportutils.create_snp_distances_section(Path(input.TSV_dist))
+        report.add_html_object(section_distances)
+        section_distances.copy_files(Path(params.dir_out))
         report.add_html_object(reportutils.create_citations_section())
 
         # Add VCF files to the output report

@@ -323,6 +323,11 @@ def create_snp_distances_section(path_distances: Path) -> HtmlReportSection:
         None,
         [('class', 'data')],
     )
+
+    # Add download link (TSV file)
+    relative_path = Path('snp_matrix', 'snp_distances.tsv')
+    section.add_file(path_distances, relative_path)
+    section.add_link_to_file('Download (TSV)', relative_path)
     return section
 
 
