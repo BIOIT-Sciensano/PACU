@@ -133,6 +133,27 @@ PACU \
     --threads 8
 ```
 
+### Output
+
+The following files are created in the output directory (`--output`):
+
+| File                              | Description                                                                          |
+|-----------------------------------|--------------------------------------------------------------------------------------|
+| `report.html`                     | HTML report with an overview of the results                                          |
+| `phylogeny.nwk`                   | Phylogeny in Newick format                                                           |
+| `tree.png`                        | Visualization of the phylogeny                                                       |
+| `snp_matrix/snp_matrix.fasta`     | SNP matrix in FASTA format                                                           |
+| `snp_matrix/snp_positions.tsv`    | Positions in the reference genome of the SNPs in the matrix                          |
+| `snp_matrix/snp_distances.tsv`    | Matrix with the pairwise SNP distances (tab-separated)                               |
+| `vcf/{sample}.vcf`                | Variants per sample, variants that failed a filter are marked in the `FILTER` column |
+| `region_filtering/low_depth.bed`  | Regions excluded because of low depth                                                |
+| `region_filtering/selected.bed`   | Recombinant regions detected by Gubbins (empty with `--skip-gubbins`)                |
+| `region_filtering/merged.bed`     | All excluded regions (low depth, Gubbins and `--ref-bed`)                            |
+| `region_filtering.png`            | Overlap between the excluded regions                                                 |
+| `pacu.log`                        | Log file                                                                             |
+
+Variants located in the excluded regions are not included in the VCF files.
+
 ### Read mapping
 
 A script is included to map reads to a reference genome in FASTA format for both ONT and Illumina data.
