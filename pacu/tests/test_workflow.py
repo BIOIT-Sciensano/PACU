@@ -3,6 +3,7 @@ import unittest
 from importlib.resources import files
 from pathlib import Path
 
+import pandas as pd
 from Bio import SeqIO
 
 from pacu import PACU
@@ -115,7 +116,13 @@ class TestWorkflow(unittest.TestCase):
 
             # Verify that the reference is included in the SNP matrix
             with Path(dir_, 'tree', 'snp_matrix.fasta').open() as handle:
-                self.assertIn('reference', [seq.id for seq in SeqIO.parse(handle, 'fasta')])
+                names = [seq.id for seq in SeqIO.parse(handle, 'fasta')]
+            self.assertIn('reference', names)
+
+            # Verify that the pairwise SNP distances are exported
+            data_dist = pd.read_table(dir_out / 'snp_matrix' / 'snp_distances.tsv', index_col=0)
+            self.assertCountEqual(data_dist.index, names)
+            self.assertListEqual(list(data_dist.columns), list(data_dist.index))
 
 
 if __name__ == '__main__':
